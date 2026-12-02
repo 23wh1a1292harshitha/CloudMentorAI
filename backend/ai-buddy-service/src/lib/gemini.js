@@ -25,7 +25,7 @@ async function callGroq(prompt) {
     body: JSON.stringify({
       model: "openai/gpt-oss-120b",
       messages: [{ role: "user", content: prompt }],
-      max_tokens: 512,
+      max_tokens: 2048,
     }),
   });
 
@@ -35,7 +35,8 @@ async function callGroq(prompt) {
     return { error: "Groq returned an error." };
   }
 
-  const reply = data.choices?.[0]?.message?.content;
+  const choice = data.choices?.[0];
+  const reply = choice?.message?.content || choice?.message?.reasoning;
   if (!reply) return { error: "Groq returned an empty reply." };
   return { reply };
 }
